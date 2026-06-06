@@ -11,6 +11,9 @@ class Notification(db.Model):
     message = db.Column(db.Text, nullable=False)
     email_subject = db.Column(db.String(200), nullable=False)
     email_body = db.Column(db.Text, nullable=False)
+    sms_body = db.Column(db.Text, nullable=True)
+    sms_sent = db.Column(db.Boolean, nullable=False, default=False)
+    sms_sent_at = db.Column(db.DateTime, nullable=True)
     created_at = db.Column(db.DateTime, nullable=False, default=lambda: datetime.now(timezone.utc))
 
     def __repr__(self):

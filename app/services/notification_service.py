@@ -2,6 +2,7 @@ import logging
 from app.extensions import db
 from app.models.notification import Notification
 from app.models.user import User
+from app.services.sms_service import SMSService
 
 logger = logging.getLogger(__name__)
 
@@ -73,6 +74,21 @@ class NotificationService:
                 'The PremiumCard Rewards Team'
             ),
         )
+        # Attempt to send SMS if user has a phone number configured. Record result in the notification record.
+        try:
+            sms_sent = False
+            if getattr(user, 'phone_number', None):
+                sms_sent = SMSService.send_tier_upgrade_sms(user, old_tier, new_tier)
+                if sms_sent:
+                    # update latest notification entry with sms info (best-effort)
+                    latest = Notification.query.filter_by(user_id=user_id, type='tier_upgrade').order_by(Notification.created_at.desc()).first()
+                    if latest:
+                        latest.sms_body = f"Congrats {user.first_name}! You've been upgraded from {old_tier} to {new_tier} tier."
+                        latest.sms_sent = True
+                        latest.sms_sent_at = __import__('datetime').datetime.now(__import__('datetime').timezone.utc)
+                        db.session.commit()
+        except Exception:
+            logger.exception('Error sending tier upgrade SMS for user=%s', user_id)
         logger.info('Tier upgrade notification: user=%s %s -> %s', user_id, old_tier, new_tier)
 
     @staticmethod
