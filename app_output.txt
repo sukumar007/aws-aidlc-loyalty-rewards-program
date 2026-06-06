@@ -1,0 +1,795 @@
+ * Serving Flask app 'app'
+ * Debug mode: on
+2026-05-22 14:45:25,189 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-05-22 14:45:25,189 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2026-05-22 14:45:25,196 INFO werkzeug:  * Restarting with stat
+2026-05-22 14:45:29,158 WARNING werkzeug:  * Debugger is active!
+2026-05-22 14:45:29,173 INFO werkzeug:  * Debugger PIN: 698-495-282
+2026-05-22 14:50:08,020 INFO werkzeug: 127.0.0.1 - - [22/May/2026 14:50:08] "[32mGET / HTTP/1.1[0m" 302 -
+2026-05-22 14:50:08,370 INFO werkzeug: 127.0.0.1 - - [22/May/2026 14:50:08] "GET /login HTTP/1.1" 200 -
+2026-05-22 14:50:08,554 INFO werkzeug: 127.0.0.1 - - [22/May/2026 14:50:08] "GET /static/css/main.css HTTP/1.1" 200 -
+2026-05-22 14:50:10,759 INFO werkzeug: 127.0.0.1 - - [22/May/2026 14:50:10] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\werkzeug\routing\map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 802, in handle_user_exception
+    return self.handle_http_exception(e)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 777, in handle_http_exception
+    return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "c:\AK\Projects\my-project\app\__init__.py", line 43, in not_found
+    return app.jinja_env.get_template('errors/404.html').render(), 404
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "c:\AK\Projects\my-project\app\templates\errors\404.html", line 1, in top-level template code
+    {% extends 'base.html' %}
+  File "c:\AK\Projects\my-project\app\templates\base.html", line 22, in top-level template code
+    {% if current_user.is_authenticated %}
+    ^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+2026-05-22 14:57:59,648 INFO werkzeug: 127.0.0.1 - - [22/May/2026 14:57:59] "[32mGET / HTTP/1.1[0m" 302 -
+2026-05-22 14:57:59,706 INFO werkzeug: 127.0.0.1 - - [22/May/2026 14:57:59] "GET /login HTTP/1.1" 200 -
+2026-05-22 14:57:59,886 INFO werkzeug: 127.0.0.1 - - [22/May/2026 14:57:59] "GET /static/css/main.css HTTP/1.1" 200 -
+2026-05-22 14:58:00,956 INFO werkzeug: 127.0.0.1 - - [22/May/2026 14:58:00] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\werkzeug\routing\map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 802, in handle_user_exception
+    return self.handle_http_exception(e)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 777, in handle_http_exception
+    return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "c:\AK\Projects\my-project\app\__init__.py", line 43, in not_found
+    return app.jinja_env.get_template('errors/404.html').render(), 404
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "c:\AK\Projects\my-project\app\templates\errors\404.html", line 1, in top-level template code
+    {% extends 'base.html' %}
+  File "c:\AK\Projects\my-project\app\templates\base.html", line 22, in top-level template code
+    {% if current_user.is_authenticated %}
+    ^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+2026-05-22 15:04:06,312 INFO app.services.auth_service: User logged in: id=2 role=customer
+2026-05-22 15:04:06,316 INFO werkzeug: 127.0.0.1 - - [22/May/2026 15:04:06] "[32mPOST /login HTTP/1.1[0m" 302 -
+2026-05-22 15:04:06,482 INFO werkzeug: 127.0.0.1 - - [22/May/2026 15:04:06] "GET /dashboard HTTP/1.1" 200 -
+2026-05-22 15:04:06,610 INFO werkzeug: 127.0.0.1 - - [22/May/2026 15:04:06] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2026-05-22 15:04:06,987 INFO werkzeug: 127.0.0.1 - - [22/May/2026 15:04:06] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\werkzeug\routing\map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 802, in handle_user_exception
+    return self.handle_http_exception(e)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 777, in handle_http_exception
+    return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "c:\AK\Projects\my-project\app\__init__.py", line 43, in not_found
+    return app.jinja_env.get_template('errors/404.html').render(), 404
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "c:\AK\Projects\my-project\app\templates\errors\404.html", line 1, in top-level template code
+    {% extends 'base.html' %}
+  File "c:\AK\Projects\my-project\app\templates\base.html", line 22, in top-level template code
+    {% if current_user.is_authenticated %}
+    ^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+2026-05-22 15:05:40,801 INFO werkzeug: 127.0.0.1 - - [22/May/2026 15:05:40] "GET /transactions HTTP/1.1" 200 -
+2026-05-22 15:05:40,867 INFO werkzeug: 127.0.0.1 - - [22/May/2026 15:05:40] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2026-05-22 15:05:41,121 INFO werkzeug: 127.0.0.1 - - [22/May/2026 15:05:41] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\werkzeug\routing\map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 802, in handle_user_exception
+    return self.handle_http_exception(e)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 777, in handle_http_exception
+    return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "c:\AK\Projects\my-project\app\__init__.py", line 43, in not_found
+    return app.jinja_env.get_template('errors/404.html').render(), 404
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "c:\AK\Projects\my-project\app\templates\errors\404.html", line 1, in top-level template code
+    {% extends 'base.html' %}
+  File "c:\AK\Projects\my-project\app\templates\base.html", line 22, in top-level template code
+    {% if current_user.is_authenticated %}
+    ^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+2026-05-22 16:11:16,160 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:11:16] "[32mGET /dashboard HTTP/1.1[0m" 302 -
+2026-05-22 16:11:16,182 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:11:16] "GET /login HTTP/1.1" 200 -
+2026-05-22 16:11:16,334 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:11:16] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2026-05-22 16:11:16,568 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:11:16] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\werkzeug\routing\map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 802, in handle_user_exception
+    return self.handle_http_exception(e)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 777, in handle_http_exception
+    return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "c:\AK\Projects\my-project\app\__init__.py", line 43, in not_found
+    return app.jinja_env.get_template('errors/404.html').render(), 404
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "c:\AK\Projects\my-project\app\templates\errors\404.html", line 1, in top-level template code
+    {% extends 'base.html' %}
+  File "c:\AK\Projects\my-project\app\templates\base.html", line 22, in top-level template code
+    {% if current_user.is_authenticated %}
+    ^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+2026-05-22 16:11:41,691 INFO app.services.auth_service: User logged in: id=2 role=customer
+2026-05-22 16:11:41,692 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:11:41] "[32mPOST /login HTTP/1.1[0m" 302 -
+2026-05-22 16:11:41,722 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:11:41] "GET /dashboard HTTP/1.1" 200 -
+2026-05-22 16:11:41,796 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:11:41] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2026-05-22 16:11:41,995 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:11:41] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\werkzeug\routing\map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 802, in handle_user_exception
+    return self.handle_http_exception(e)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 777, in handle_http_exception
+    return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "c:\AK\Projects\my-project\app\__init__.py", line 43, in not_found
+    return app.jinja_env.get_template('errors/404.html').render(), 404
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "c:\AK\Projects\my-project\app\templates\errors\404.html", line 1, in top-level template code
+    {% extends 'base.html' %}
+  File "c:\AK\Projects\my-project\app\templates\base.html", line 22, in top-level template code
+    {% if current_user.is_authenticated %}
+    ^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+2026-05-22 16:12:26,742 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:12:26] "GET /catalog HTTP/1.1" 200 -
+2026-05-22 16:12:26,806 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:12:26] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2026-05-22 16:12:27,003 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:12:27] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\werkzeug\routing\map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 802, in handle_user_exception
+    return self.handle_http_exception(e)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 777, in handle_http_exception
+    return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "c:\AK\Projects\my-project\app\__init__.py", line 43, in not_found
+    return app.jinja_env.get_template('errors/404.html').render(), 404
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "c:\AK\Projects\my-project\app\templates\errors\404.html", line 1, in top-level template code
+    {% extends 'base.html' %}
+  File "c:\AK\Projects\my-project\app\templates\base.html", line 22, in top-level template code
+    {% if current_user.is_authenticated %}
+    ^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+2026-05-22 16:12:31,919 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:12:31] "GET /transactions HTTP/1.1" 200 -
+2026-05-22 16:12:31,973 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:12:31] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2026-05-22 16:12:32,133 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:12:32] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\werkzeug\routing\map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 802, in handle_user_exception
+    return self.handle_http_exception(e)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 777, in handle_http_exception
+    return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "c:\AK\Projects\my-project\app\__init__.py", line 43, in not_found
+    return app.jinja_env.get_template('errors/404.html').render(), 404
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "c:\AK\Projects\my-project\app\templates\errors\404.html", line 1, in top-level template code
+    {% extends 'base.html' %}
+  File "c:\AK\Projects\my-project\app\templates\base.html", line 22, in top-level template code
+    {% if current_user.is_authenticated %}
+    ^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+2026-05-22 16:13:47,103 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:13:47] "GET /catalog HTTP/1.1" 200 -
+2026-05-22 16:13:47,174 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:13:47] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2026-05-22 16:13:47,339 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:13:47] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\werkzeug\routing\map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 802, in handle_user_exception
+    return self.handle_http_exception(e)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 777, in handle_http_exception
+    return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "c:\AK\Projects\my-project\app\__init__.py", line 43, in not_found
+    return app.jinja_env.get_template('errors/404.html').render(), 404
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "c:\AK\Projects\my-project\app\templates\errors\404.html", line 1, in top-level template code
+    {% extends 'base.html' %}
+  File "c:\AK\Projects\my-project\app\templates\base.html", line 22, in top-level template code
+    {% if current_user.is_authenticated %}
+    ^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+2026-05-22 16:14:26,093 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:14:26] "GET /transactions HTTP/1.1" 200 -
+2026-05-22 16:14:26,134 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:14:26] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2026-05-22 16:14:26,281 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:14:26] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\werkzeug\routing\map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 802, in handle_user_exception
+    return self.handle_http_exception(e)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 777, in handle_http_exception
+    return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "c:\AK\Projects\my-project\app\__init__.py", line 43, in not_found
+    return app.jinja_env.get_template('errors/404.html').render(), 404
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "c:\AK\Projects\my-project\app\templates\errors\404.html", line 1, in top-level template code
+    {% extends 'base.html' %}
+  File "c:\AK\Projects\my-project\app\templates\base.html", line 22, in top-level template code
+    {% if current_user.is_authenticated %}
+    ^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+2026-05-22 16:14:40,938 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:14:40] "GET /catalog HTTP/1.1" 200 -
+2026-05-22 16:14:41,008 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:14:41] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2026-05-22 16:14:41,164 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:14:41] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\werkzeug\routing\map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 802, in handle_user_exception
+    return self.handle_http_exception(e)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 777, in handle_http_exception
+    return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "c:\AK\Projects\my-project\app\__init__.py", line 43, in not_found
+    return app.jinja_env.get_template('errors/404.html').render(), 404
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "c:\AK\Projects\my-project\app\templates\errors\404.html", line 1, in top-level template code
+    {% extends 'base.html' %}
+  File "c:\AK\Projects\my-project\app\templates\base.html", line 22, in top-level template code
+    {% if current_user.is_authenticated %}
+    ^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+2026-05-22 16:14:43,196 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:14:43] "GET /catalog?category=Cashback HTTP/1.1" 200 -
+2026-05-22 16:14:43,248 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:14:43] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2026-05-22 16:14:43,359 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:14:43] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\werkzeug\routing\map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 802, in handle_user_exception
+    return self.handle_http_exception(e)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 777, in handle_http_exception
+    return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "c:\AK\Projects\my-project\app\__init__.py", line 43, in not_found
+    return app.jinja_env.get_template('errors/404.html').render(), 404
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "c:\AK\Projects\my-project\app\templates\errors\404.html", line 1, in top-level template code
+    {% extends 'base.html' %}
+  File "c:\AK\Projects\my-project\app\templates\base.html", line 22, in top-level template code
+    {% if current_user.is_authenticated %}
+    ^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+2026-05-22 16:14:44,380 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:14:44] "GET /catalog?category=Travel HTTP/1.1" 200 -
+2026-05-22 16:14:44,425 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:14:44] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2026-05-22 16:14:44,565 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:14:44] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\werkzeug\routing\map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 802, in handle_user_exception
+    return self.handle_http_exception(e)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 777, in handle_http_exception
+    return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "c:\AK\Projects\my-project\app\__init__.py", line 43, in not_found
+    return app.jinja_env.get_template('errors/404.html').render(), 404
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "c:\AK\Projects\my-project\app\templates\errors\404.html", line 1, in top-level template code
+    {% extends 'base.html' %}
+  File "c:\AK\Projects\my-project\app\templates\base.html", line 22, in top-level template code
+    {% if current_user.is_authenticated %}
+    ^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+2026-05-22 16:14:46,505 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:14:46] "GET /analytics HTTP/1.1" 200 -
+2026-05-22 16:14:46,549 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:14:46] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2026-05-22 16:14:46,793 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:14:46] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\werkzeug\routing\map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 802, in handle_user_exception
+    return self.handle_http_exception(e)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 777, in handle_http_exception
+    return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "c:\AK\Projects\my-project\app\__init__.py", line 43, in not_found
+    return app.jinja_env.get_template('errors/404.html').render(), 404
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "c:\AK\Projects\my-project\app\templates\errors\404.html", line 1, in top-level template code
+    {% extends 'base.html' %}
+  File "c:\AK\Projects\my-project\app\templates\base.html", line 22, in top-level template code
+    {% if current_user.is_authenticated %}
+    ^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+2026-05-22 16:15:21,195 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:15:21] "GET /dashboard HTTP/1.1" 200 -
+2026-05-22 16:15:21,258 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:15:21] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2026-05-22 16:15:21,431 INFO werkzeug: 127.0.0.1 - - [22/May/2026 16:15:21] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\werkzeug\routing\map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 802, in handle_user_exception
+    return self.handle_http_exception(e)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\flask\app.py", line 777, in handle_http_exception
+    return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "c:\AK\Projects\my-project\app\__init__.py", line 43, in not_found
+    return app.jinja_env.get_template('errors/404.html').render(), 404
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "c:\AK\Projects\my-project\app\templates\errors\404.html", line 1, in top-level template code
+    {% extends 'base.html' %}
+  File "c:\AK\Projects\my-project\app\templates\base.html", line 22, in top-level template code
+    {% if current_user.is_authenticated %}
+    ^^^^^^^^^^^^^^^^^^^
+  File "C:\AK\Projects\langchain-app\venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined

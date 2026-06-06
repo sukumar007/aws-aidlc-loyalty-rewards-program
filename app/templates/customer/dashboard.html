@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — PremiumCard Rewards{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0">Welcome back, {{ current_user.first_name }}!</h4>
+  <span class="text-muted small">{{ now.strftime('%B %d, %Y') if now else '' }}</span>
+</div>
+
+{# Hero Row #}
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card card-premium h-100">
+      <div class="card-body text-center py-4">
+        <div class="points-label">Points Balance</div>
+        <div class="points-display" data-testid="dashboard-points-balance">
+          {{ '{:,}'.format(current_user.points_balance) }}
+        </div>
+        <div class="mt-2">
+          <span class="tier-badge tier-{{ current_user.current_tier | lower }}"
+                data-testid="dashboard-tier-badge">
+            {{ current_user.current_tier }}
+          </span>
+        </div>
+        <div class="mt-2">
+          <a href="{{ url_for('customer.tier_benefits') }}" class="small text-muted">View tier benefits</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-8">
+    <div class="card card-premium h-100">
+      <div class="card-body py-4">
+        <h6 class="text-muted mb-3">Tier Progress</h6>
+        {% if tier_progress.next_tier %}
+          <div class="d-flex justify-content-between small mb-1">
+            <span class="fw-semibold">{{ tier_progress.current_tier }}</span>
+            <span class="fw-semibold">{{ tier_progress.next_tier }}</span>
+          </div>
+          <div class="progress tier-progress mb-2">
+            <div class="progress-bar" role="progressbar"
+                 style="width: {{ tier_progress.progress_pct }}%"
+                 data-testid="dashboard-tier-progress-bar">
+            </div>
+          </div>
+          <p class="small text-muted mb-0" data-testid="dashboard-tier-progress-text">
+            <strong>${{ '{:,.2f}'.format(tier_progress.spend_remaining) }}</strong>
+            more to reach {{ tier_progress.next_tier }}
+            (Annual spend: ${{ '{:,.2f}'.format(tier_progress.current_spend) }})
+          </p>
+        {% else %}
+          <div class="text-center py-3">
+            <i class="bi bi-trophy-fill text-accent fs-2"></i>
+            <p class="mt-2 mb-0 fw-semibold">Maximum Tier Achieved — Platinum</p>
+            <p class="small text-muted">Annual spend: ${{ '{:,.2f}'.format(tier_progress.current_spend) }}</p>
+          </div>
+        {% endif %}
+
+        <hr class="my-3">
+        <div class="row text-center g-2">
+          <div class="col-4">
+            <div class="small text-muted">This Month Points</div>
+            <div class="fw-bold" data-testid="dashboard-monthly-points">
+              {{ '{:,}'.format(summary.monthly_points) }}
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="small text-muted">YTD Points</div>
+            <div class="fw-bold" data-testid="dashboard-ytd-points">
+              {{ '{:,}'.format(summary.ytd_points) }}
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="small text-muted">YTD Spend</div>
+            <div class="fw-bold" data-testid="dashboard-ytd-spend">
+              ${{ '{:,.2f}'.format(summary.ytd_spend) }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{# Recent Transactions + Notifications #}
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card card-premium">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-list-ul me-2"></i>Recent Transactions</span>
+        <a href="{{ url_for('customer.transactions') }}"
+           class="btn btn-sm btn-outline-light"
+           data-testid="dashboard-view-all-transactions">View All</a>
+      </div>
+      <div class="card-body p-0">
+        {% if recent_transactions %}
+          <div class="table-responsive">
+            <table class="table table-hover mb-0" data-testid="dashboard-recent-transactions">
+              <thead class="table-premiumcard">
+                <tr>
+                  <th>Date</th><th>Merchant</th><th>Category</th>
+                  <th class="text-end">Amount</th><th class="text-end">Points</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for txn in recent_transactions %}
+                <tr>
+                  <td class="small">{{ txn.date.strftime('%b %d') }}</td>
+                  <td class="small">{{ txn.merchant }}</td>
+                  <td><span class="badge bg-secondary">{{ txn.category.name }}</span></td>
+                  <td class="text-end small">${{ '{:,.2f}'.format(txn.amount) }}</td>
+                  <td class="text-end small fw-semibold text-accent">+{{ '{:,}'.format(txn.points_earned) }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="text-center py-4 text-muted" data-testid="dashboard-recent-transactions">
+            <i class="bi bi-inbox fs-3"></i>
+            <p class="mt-2 mb-0 small">No transactions yet.
+              <a href="{{ url_for('customer.add_transaction') }}">Add your first transaction</a>
+            </p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card card-premium">
+      <div class="card-header">
+        <i class="bi bi-bell me-2"></i>Notifications
+      </div>
+      <div class="card-body" data-testid="dashboard-notifications">
+        {% if notifications %}
+          {% for notif in notifications %}
+            <div class="notification-item">
+              <div class="small">{{ notif.message }}</div>
+              <div class="text-muted" style="font-size:0.75rem">
+                {{ notif.created_at.strftime('%b %d, %Y') }}
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="text-center text-muted py-3">
+            <i class="bi bi-bell-slash fs-3"></i>
+            <p class="mt-2 mb-0 small">No notifications yet.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

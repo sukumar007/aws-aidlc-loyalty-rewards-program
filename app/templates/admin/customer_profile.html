@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% block title %}{{ profile.user.full_name }} — Admin{% endblock %}
+{% block content %}
+{% set user = profile.user %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0"><i class="bi bi-person me-2"></i>{{ user.full_name }}</h4>
+  <a href="{{ url_for('admin.customers') }}" class="btn btn-outline-secondary btn-sm">
+    <i class="bi bi-arrow-left me-1"></i>Back
+  </a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card card-premium">
+      <div class="card-header">Profile</div>
+      <div class="card-body">
+        <p class="mb-1"><strong>Email:</strong> {{ user.email }}</p>
+        <p class="mb-1"><strong>Tier:</strong>
+          <span class="tier-badge tier-{{ user.current_tier | lower }}">{{ user.current_tier }}</span></p>
+        <p class="mb-1"><strong>Points:</strong> {{ '{:,}'.format(user.points_balance) }}</p>
+        <p class="mb-0"><strong>Joined:</strong> {{ user.created_at.strftime('%b %d, %Y') }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card card-premium">
+      <div class="card-header">Add Transaction</div>
+      <div class="card-body">
+        <form method="POST" action="{{ url_for('admin.add_customer_transaction', user_id=user.id) }}"
+              class="row g-2">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="col-sm-4">
+            <input type="text" name="merchant" class="form-control form-control-sm"
+                   placeholder="Merchant" required data-testid="admin-add-txn-merchant">
+          </div>
+          <div class="col-sm-2">
+            <input type="number" name="amount" class="form-control form-control-sm"
+                   placeholder="Amount" step="0.01" min="0.01" required data-testid="admin-add-txn-amount">
+          </div>
+          <div class="col-sm-3">
+            <select name="category_id" class="form-select form-select-sm" required data-testid="admin-add-txn-category">
+              <option value="">Category...</option>
+              {% for cat in categories %}
+                <option value="{{ cat.id }}">{{ cat.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-sm-2">
+            <input type="date" name="date" class="form-control form-control-sm"
+                   max="{{ today }}" required data-testid="admin-add-txn-date">
+          </div>
+          <div class="col-sm-1">
+            <button type="submit" class="btn btn-premiumcard btn-sm w-100"
+                    data-testid="admin-add-txn-submit">Add</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-premium mb-3">
+  <div class="card-header">Transactions (last 50)</div>
+  <div class="card-body p-0">
+    {% if profile.transactions %}
+    <div class="table-responsive">
+      <table class="table table-hover table-sm mb-0">
+        <thead class="table-premiumcard">
+          <tr><th>Date</th><th>Merchant</th><th>Category</th>
+              <th class="text-end">Amount</th><th class="text-end">Points</th></tr>
+        </thead>
+        <tbody>
+          {% for txn in profile.transactions %}
+          <tr>
+            <td class="small">{{ txn.date.strftime('%b %d, %Y') }}</td>
+            <td class="small">{{ txn.merchant }}</td>
+            <td><span class="badge bg-secondary small">{{ txn.category.name }}</span></td>
+            <td class="text-end small">${{ '{:,.2f}'.format(txn.amount) }}</td>
+            <td class="text-end small text-accent">+{{ '{:,}'.format(txn.points_earned) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="text-center py-3 text-muted small">No transactions.</div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card card-premium">
+  <div class="card-header">Redemptions</div>
+  <div class="card-body p-0">
+    {% if profile.redemptions %}
+    <table class="table table-sm mb-0">
+      <thead class="table-premiumcard">
+        <tr><th>Date</th><th>Item</th><th class="text-end">Points</th></tr>
+      </thead>
+      <tbody>
+        {% for r in profile.redemptions %}
+        <tr>
+          <td class="small">{{ r.redeemed_at.strftime('%b %d, %Y') }}</td>
+          <td class="small">{{ r.catalog_item.name }}</td>
+          <td class="text-end small">{{ '{:,}'.format(r.points_spent) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="text-center py-3 text-muted small">No redemptions.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

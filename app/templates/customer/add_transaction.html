@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Add Transaction — PremiumCard Rewards{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card card-premium">
+      <div class="card-header">
+        <i class="bi bi-plus-circle me-2"></i>Add Simulated Transaction
+      </div>
+      <div class="card-body p-4">
+        <form method="POST" action="{{ url_for('customer.add_transaction') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="mb-3">
+            <label class="form-label">Merchant Name</label>
+            <input type="text" name="merchant" class="form-control"
+                   value="{{ form_data.get('merchant', '') }}"
+                   data-testid="add-txn-merchant" required maxlength="200">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Amount ($)</label>
+            <div class="input-group">
+              <span class="input-group-text">$</span>
+              <input type="number" name="amount" class="form-control"
+                     value="{{ form_data.get('amount', '') }}"
+                     data-testid="add-txn-amount"
+                     step="0.01" min="0.01" max="99999.99" required>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Category</label>
+            <select name="category_id" class="form-select"
+                    data-testid="add-txn-category" required>
+              <option value="">Select a category...</option>
+              {% for cat in categories %}
+                <option value="{{ cat.id }}"
+                  {{ 'selected' if form_data.get('category_id')|string == cat.id|string }}>
+                  {{ cat.name }} — {{ cat.multiplier }}x points
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Transaction Date</label>
+            <input type="date" name="date" class="form-control"
+                   value="{{ form_data.get('date', '') }}"
+                   data-testid="add-txn-date"
+                   max="{{ today }}" required>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-premiumcard flex-grow-1"
+                    data-testid="add-txn-submit">Add Transaction</button>
+            <a href="{{ url_for('customer.transactions') }}"
+               class="btn btn-outline-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

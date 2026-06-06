@@ -1,0 +1,3 @@
+@echo off
+echo Starting PremiumCard Rewards...
+py -3.13 run.py

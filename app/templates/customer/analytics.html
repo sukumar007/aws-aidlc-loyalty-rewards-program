@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% block title %}Analytics — PremiumCard Rewards{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0"><i class="bi bi-bar-chart me-2"></i>Spending Analytics</h4>
+  <form method="GET" action="{{ url_for('customer.analytics') }}" class="d-flex gap-2">
+    <select name="date_range" class="form-select form-select-sm" onchange="this.form.submit()"
+            data-testid="analytics-date-filter">
+      <option value="last_30"  {{ 'selected' if selected_range == 'last_30' }}>Last 30 Days</option>
+      <option value="last_90"  {{ 'selected' if selected_range == 'last_90' }}>Last 90 Days</option>
+      <option value="last_12m" {{ 'selected' if selected_range == 'last_12m' }}>Last 12 Months</option>
+      <option value="all"      {{ 'selected' if selected_range == 'all' }}>All Time</option>
+    </select>
+  </form>
+</div>
+
+<div class="row g-3 mb-4">
+  {# Spending by Category #}
+  <div class="col-lg-5">
+    <div class="card card-premium h-100">
+      <div class="card-header"><i class="bi bi-pie-chart me-2"></i>Spending by Category</div>
+      <div class="card-body">
+        {% if spending %}
+          <canvas id="spendingChart" height="260" data-testid="spending-chart"></canvas>
+        {% else %}
+          <div class="text-center text-muted py-4">
+            <i class="bi bi-inbox fs-2"></i><p class="mt-2">No data for this period.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  {# Points Earning History #}
+  <div class="col-lg-7">
+    <div class="card card-premium h-100">
+      <div class="card-header"><i class="bi bi-graph-up me-2"></i>Points Earned Over Time</div>
+      <div class="card-body">
+        {% if points_history %}
+          <canvas id="pointsChart" height="260" data-testid="points-chart"></canvas>
+        {% else %}
+          <div class="text-center text-muted py-4">
+            <i class="bi bi-inbox fs-2"></i><p class="mt-2">No data for this period.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{# Spending breakdown table #}
+{% if spending %}
+<div class="card card-premium mb-4">
+  <div class="card-header"><i class="bi bi-table me-2"></i>Category Breakdown</div>
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead class="table-premiumcard">
+        <tr><th>Category</th><th class="text-end">Total Spend</th>
+            <th class="text-end">Points Earned</th><th class="text-end">% of Spend</th></tr>
+      </thead>
+      <tbody>
+        {% for row in spending %}
+        <tr>
+          <td>{{ row.category }}</td>
+          <td class="text-end">${{ '{:,.2f}'.format(row.total) }}</td>
+          <td class="text-end text-accent fw-semibold">{{ '{:,}'.format(row.points) }}</td>
+          <td class="text-end">{{ row.pct }}%</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+
+{# Redemption history #}
+<div class="card card-premium">
+  <div class="card-header"><i class="bi bi-clock-history me-2"></i>Redemption History</div>
+  <div class="card-body p-0">
+    {% if redemption_list %}
+    <table class="table table-hover mb-0">
+      <thead class="table-premiumcard">
+        <tr><th>Date</th><th>Reward</th><th>Category</th><th class="text-end">Points</th></tr>
+      </thead>
+      <tbody>
+        {% for r in redemption_list %}
+        <tr>
+          <td>{{ r.date }}</td>
+          <td>{{ r.item }}</td>
+          <td><span class="badge {{ 'bg-success' if r.category == 'Cashback' else 'bg-primary' }}">
+            {{ r.category }}</span></td>
+          <td class="text-end">{{ '{:,}'.format(r.points) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="text-center py-4 text-muted">
+      <p class="mb-0 small">No redemptions yet.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if spending %}
+<script>
+const COLORS = ['#1a3a5c','#2c5f8a','#c9a84c','#4caf50','#e65100','#7b1fa2','#00838f'];
+const spendingData = {{ spending | tojson }};
+new Chart(document.getElementById('spendingChart'), {
+  type: 'doughnut',
+  data: {
+    labels: spendingData.map(d => d.category),
+    datasets: [{
+      data: spendingData.map(d => d.total),
+      backgroundColor: COLORS,
+      borderWidth: 2,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { position: 'bottom', labels: { boxWidth: 12 } },
+      tooltip: {
+        callbacks: {
+          label: ctx => ` $${ctx.parsed.toLocaleString('en-US', {minimumFractionDigits:2})} (${spendingData[ctx.dataIndex].pct}%)`
+        }
+      }
+    }
+  }
+});
+</script>
+{% endif %}
+{% if points_history %}
+<script>
+const pointsData = {{ points_history | tojson }};
+new Chart(document.getElementById('pointsChart'), {
+  type: 'bar',
+  data: {
+    labels: pointsData.map(d => d.month),
+    datasets: [{
+      label: 'Points Earned',
+      data: pointsData.map(d => d.points),
+      backgroundColor: '#c9a84c',
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { beginAtZero: true, ticks: { stepSize: 100 } }
+    }
+  }
+});
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Server Error — PremiumCard Rewards{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <i class="bi bi-exclamation-triangle display-1 text-warning"></i>
+  <h2 class="mt-3">Something Went Wrong</h2>
+  <p class="text-muted">An unexpected error occurred. Please try again later.</p>
+  <a href="{{ url_for('customer.index') }}" class="btn btn-premiumcard">Go Home</a>
+</div>
+{% endblock %}

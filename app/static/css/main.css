@@ -1,0 +1,150 @@
+:root {
+  --primary: #1a3a5c;
+  --primary-light: #2c5f8a;
+  --accent: #c9a84c;
+  --bg: #f8f9fa;
+  --text: #212529;
+  --tier-bronze: #cd7f32;
+  --tier-silver: #a8a9ad;
+  --tier-gold: #d4af37;
+  --tier-platinum: #8e9eab;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Navbar */
+.navbar-premiumcard {
+  background-color: var(--primary);
+}
+.navbar-premiumcard .navbar-brand {
+  color: var(--accent) !important;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.5px;
+}
+.navbar-premiumcard .nav-link {
+  color: rgba(255,255,255,0.85) !important;
+}
+.navbar-premiumcard .nav-link:hover,
+.navbar-premiumcard .nav-link.active {
+  color: var(--accent) !important;
+}
+.navbar-premiumcard .navbar-toggler {
+  border-color: rgba(255,255,255,0.3);
+}
+
+/* Cards */
+.card-premium {
+  border: none;
+  border-top: 3px solid var(--primary);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border-radius: 8px;
+}
+.card-premium .card-header {
+  background-color: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 5px 5px 0 0;
+}
+
+/* Points display */
+.points-display {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.points-label {
+  font-size: 0.85rem;
+  color: #6c757d;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Tier badges */
+.tier-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.tier-bronze  { background-color: var(--tier-bronze);   color: #fff; }
+.tier-silver  { background-color: var(--tier-silver);   color: #fff; }
+.tier-gold    { background-color: var(--tier-gold);     color: #fff; }
+.tier-platinum{ background-color: var(--tier-platinum); color: #fff; }
+
+/* Progress bar */
+.tier-progress .progress {
+  height: 10px;
+  border-radius: 5px;
+}
+.tier-progress .progress-bar {
+  background-color: var(--accent);
+}
+
+/* Auth pages */
+.auth-card {
+  max-width: 460px;
+  margin: 60px auto;
+}
+.auth-card .card {
+  border: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  border-radius: 10px;
+}
+.auth-card .card-header {
+  background-color: var(--primary);
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  border-radius: 10px 10px 0 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* Tables */
+.table-premiumcard thead th {
+  background-color: var(--primary);
+  color: #fff;
+  border: none;
+  font-weight: 500;
+}
+
+/* Notification items */
+.notification-item {
+  border-left: 3px solid var(--accent);
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  background: #fff;
+  border-radius: 0 4px 4px 0;
+  font-size: 0.9rem;
+}
+
+/* Footer */
+footer {
+  background-color: var(--primary);
+  color: rgba(255,255,255,0.6);
+  padding: 16px 0;
+  margin-top: 60px;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Utility */
+.text-accent { color: var(--accent); }
+.bg-primary-dark { background-color: var(--primary); }
+.btn-premiumcard {
+  background-color: var(--primary);
+  color: #fff;
+  border: none;
+}
+.btn-premiumcard:hover {
+  background-color: var(--primary-light);
+  color: #fff;
+}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Tier Benefits — PremiumCard Rewards{% endblock %}
+{% block content %}
+<h4 class="mb-4"><i class="bi bi-trophy me-2"></i>Tier Benefits</h4>
+<div class="row g-3">
+  {% for tier in tiers %}
+  <div class="col-md-6 col-lg-3">
+    <div class="card h-100 {{ 'border-0 shadow' if tier.name == current_user.current_tier else 'card-premium' }}"
+         data-testid="tier-card-{{ tier.name | lower }}">
+      {% if tier.name == current_user.current_tier %}
+        <div class="card-header text-white text-center"
+             style="background-color: var(--accent);">
+          <i class="bi bi-star-fill me-1"></i>Your Current Tier
+        </div>
+      {% else %}
+        <div class="card-header text-center">{{ tier.name }}</div>
+      {% endif %}
+      <div class="card-body">
+        <div class="text-center mb-3">
+          <span class="tier-badge tier-{{ tier.name | lower }} fs-6">{{ tier.name }}</span>
+          <div class="small text-muted mt-2">
+            {% if tier.max_spend %}
+              ${{ '{:,.0f}'.format(tier.min_spend) }} – ${{ '{:,.0f}'.format(tier.max_spend) }}/yr
+            {% else %}
+              ${{ '{:,.0f}'.format(tier.min_spend) }}+/yr
+            {% endif %}
+          </div>
+        </div>
+        <ul class="list-unstyled small">
+          {% for benefit in tier.benefits %}
+            <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i>{{ benefit }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

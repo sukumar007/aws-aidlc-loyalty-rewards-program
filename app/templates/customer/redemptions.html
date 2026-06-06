@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Redemption History — PremiumCard Rewards{% endblock %}
+{% block content %}
+<h4 class="mb-4"><i class="bi bi-clock-history me-2"></i>Redemption History</h4>
+<div class="card card-premium">
+  <div class="card-body p-0">
+    {% if redemptions %}
+    <div class="table-responsive">
+      <table class="table table-hover mb-0" data-testid="redemptions-table">
+        <thead class="table-premiumcard">
+          <tr>
+            <th>Date</th><th>Reward</th><th>Category</th><th class="text-end">Points Spent</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in redemptions %}
+          <tr>
+            <td>{{ r.redeemed_at.strftime('%b %d, %Y') }}</td>
+            <td>{{ r.catalog_item.name }}</td>
+            <td><span class="badge {{ 'bg-success' if r.catalog_item.category == 'Cashback' else 'bg-primary' }}">
+              {{ r.catalog_item.category }}</span></td>
+            <td class="text-end fw-semibold">{{ '{:,}'.format(r.points_spent) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5 text-muted">
+      <i class="bi bi-inbox fs-2"></i>
+      <p class="mt-2 mb-1">No redemptions yet.</p>
+      <a href="{{ url_for('customer.catalog') }}" class="btn btn-premiumcard btn-sm mt-1">
+        Browse Rewards
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

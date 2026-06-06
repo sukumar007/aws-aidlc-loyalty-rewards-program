@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Category Multipliers — Admin{% endblock %}
+{% block content %}
+<h4 class="mb-4"><i class="bi bi-tags me-2"></i>Category Multipliers</h4>
+<div class="card card-premium">
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0" data-testid="admin-categories-table">
+      <thead class="table-premiumcard">
+        <tr><th>Category</th><th>Current Multiplier</th><th>Update</th></tr>
+      </thead>
+      <tbody>
+        {% for cat in categories %}
+        <tr>
+          <td class="fw-semibold">{{ cat.name }}</td>
+          <td>
+            <span class="badge bg-primary fs-6" data-testid="category-multiplier-{{ cat.id }}">
+              {{ cat.multiplier }}x
+            </span>
+          </td>
+          <td>
+            <form method="POST"
+                  action="{{ url_for('admin.update_category', category_id=cat.id) }}"
+                  class="d-flex gap-2 align-items-center">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="number" name="multiplier" class="form-control form-control-sm"
+                     value="{{ cat.multiplier }}" step="0.5" min="1.0" max="5.0"
+                     style="width:90px"
+                     data-testid="category-multiplier-input-{{ cat.id }}">
+              <button type="submit" class="btn btn-premiumcard btn-sm"
+                      data-testid="category-multiplier-update-{{ cat.id }}">Update</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
