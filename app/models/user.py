@@ -11,6 +11,7 @@ class User(UserMixin, db.Model):
     password_hash = db.Column(db.String(255), nullable=False)
     first_name = db.Column(db.String(100), nullable=False)
     last_name = db.Column(db.String(100), nullable=False)
+    phone_number = db.Column(db.String(30), nullable=True)
     role = db.Column(db.String(20), nullable=False, default='customer')
     points_balance = db.Column(db.Integer, nullable=False, default=0)
     current_tier = db.Column(db.String(20), nullable=False, default='Bronze')
